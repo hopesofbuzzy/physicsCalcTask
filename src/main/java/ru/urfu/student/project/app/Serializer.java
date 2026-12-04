@@ -9,6 +9,9 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Сериализация тел в JSON и обратно для сохранения созданных тел.
+ */
 public class Serializer {
     public static void bodiesToJSON(ArrayList<Body> bodies, String filename) throws IOException {
         ObjectMapper mapper = new ObjectMapper();
