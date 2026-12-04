@@ -4,13 +4,16 @@ package ru.urfu.student.project.app;
 import ru.urfu.student.project.exception.NonExistentInputException;
 import ru.urfu.student.project.model.*;
 
+import java.io.IOException;
 import java.sql.Array;
 import java.util.ArrayList;
 
 public class Main {
+    public static final String BODIES_JSON = "bodies.json";
     public static ArrayList<Body> bodies = new ArrayList<>();
 
     public static void main() {
+        readBodies();
         System.out.println("* Help: введите 6 для меню помощи.");
         boolean running = true;
         do {
@@ -67,7 +70,8 @@ public class Main {
             }
             Body body = new Body(force, velocity, mass);
             System.out.printf("* Создано тело = %s\n", body);
-            Main.bodies.add(body);
+            bodies.add(body);
+            saveBodies();
             break;
         }
     }
@@ -129,6 +133,24 @@ public class Main {
             default -> {
                 throw new NonExistentInputException("! Несуществующий типа формулы!");
             }
+        }
+    }
+
+    private static void saveBodies() {
+        try {
+            Serializer.bodiesToJSON(bodies, BODIES_JSON);
+        }
+        catch (IOException e) {
+            System.out.println("! Ошибка сохранения тел в файл!");
+        }
+    }
+
+    private static void readBodies() {
+        try {
+            bodies = Serializer.JSONToBodies(BODIES_JSON);
+        }
+        catch (IOException e) {
+            System.out.println("! Ошибка чтения файла сохранения тел!");
         }
     }
 }
